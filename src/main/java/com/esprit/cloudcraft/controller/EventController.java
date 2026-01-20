@@ -264,20 +264,16 @@ public class EventController {
             return ResponseEntity.notFound().build();
         }
 
-        // Set content type as application/pdf
         HttpHeaders headers = new HttpHeaders();
         String contentType;
         if (fileName.toLowerCase().endsWith(".pdf")) {
             contentType = MediaType.APPLICATION_PDF_VALUE;
         } else if (fileName.toLowerCase().endsWith(".png") || fileName.toLowerCase().endsWith(".jpg") || fileName.toLowerCase().endsWith(".jpeg")) {
-            contentType = MediaType.IMAGE_JPEG_VALUE; // You can use IMAGE_PNG_VALUE for PNG files
+            contentType = MediaType.IMAGE_JPEG_VALUE;
         } else {
-            // Default to binary data if the file type is unknown
             contentType = MediaType.APPLICATION_OCTET_STREAM_VALUE;
         }
         headers.add(HttpHeaders.CONTENT_TYPE, contentType);
-
-        // Return the file/image as ResponseEntity with appropriate headers
         return ResponseEntity.ok()
                 .headers(headers)
                 .body(resource);

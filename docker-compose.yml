@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  app:
+    image: nourchawebi/testeduhub:1.0.0
+    ports:
+      - 8081:8081
+    environment:
+
+      SPRING_DATASOURCE_URL:  jdbc:mysql://localhost:3306/cloudcraft
+      SPRING_DATASOURCE_USERNAME : root
+      SPRING_DATASOURCE_PASSWORD:
+    depends_on:
+      - db
+  db:
+    image: mysql:8.0.13
+    environment:
+      DATABASE_HOST:  docker-mysql
+      DATABASE_PORT:  3306
+      MYSQL_ROOT_PASSWORD:
+      MYSQL_DATABASE: cloudcraft
+      MYSQL_USER: root
+      MYSQL_PASSWORD:
+

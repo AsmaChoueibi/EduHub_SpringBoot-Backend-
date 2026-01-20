@@ -1,7 +1,9 @@
 package com.esprit.cloudcraft.services;
 
 
+import com.esprit.cloudcraft.entities.Chapter;
 import com.esprit.cloudcraft.entities.Course;
+import com.esprit.cloudcraft.entities.Summary;
 import com.esprit.cloudcraft.entities.UneversityYear;
 import com.esprit.cloudcraft.repository.ChapterRepo;
 import com.esprit.cloudcraft.repository.CourseRepo;
@@ -111,13 +113,21 @@ public class CourseDashboardService {
 
 
     public long getCoursesNumber(){
-        return summaryRepo.countBy();
+        List<Course> courses =courseRepo.findAll();
+
+        return courses.size();
+
     }
     public long getChaptersNumber(){
-        return chapterRepo.countBy();
+
+        List<Chapter> chapters =chapterRepo.findAll();
+
+        return chapters.size();
     }
     public long getSummariesNumber(){
-        return summaryRepo.countBy();
+        List<Summary> summaries =summaryRepo.findAll();
+
+        return summaries.size();
     }
 
 

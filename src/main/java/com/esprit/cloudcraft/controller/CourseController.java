@@ -3,6 +3,8 @@ package com.esprit.cloudcraft.controller;
 
 import com.esprit.cloudcraft.dto.*;
 import com.esprit.cloudcraft.entities.Course;
+import com.esprit.cloudcraft.entities.CourseCategory;
+import com.esprit.cloudcraft.entities.UneversityYear;
 import com.esprit.cloudcraft.serviceInt.CourseServiceInt;
 import com.esprit.cloudcraft.serviceInt.RatingServiceInt;
 import com.esprit.cloudcraft.serviceInt.SummaryServiceInt;
@@ -27,11 +29,13 @@ public class CourseController {
 
 
     @PostMapping
-    public ResponseEntity<CourseResponse>  createCourse(@RequestParam String name, @RequestParam MultipartFile image, @RequestParam String description){
+    public ResponseEntity<CourseResponse>  createCourse(@RequestParam String name, @RequestParam MultipartFile image, @RequestParam String description, @RequestParam CourseCategory category, @RequestParam UneversityYear uneversityYear){
         CourseRequest courseRequest=CourseRequest.builder()
                 .name(name)
                 .description(description)
                 .image(image)
+                .courseCategory(category)
+                .uneversityYear(uneversityYear)
                 .build();
         System.out.println(courseRequest);
         Course newCourse=courseServiceInt.addCourse(courseRequest);
